@@ -1,0 +1,11 @@
+{
+    "admin": {
+      "username": "Admin",
+      "password": "admin123"
+    },
+    "readonly": {
+      "username": "readonly",
+      "password": "readonly"
+    }
+  }
+  

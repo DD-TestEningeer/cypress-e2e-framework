@@ -1,0 +1,28 @@
+{
+  "name": "cypress-e2e-framework",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "clean:reports": "del-cli cypress/reports/**",
+
+    "test:chrome": "cross-env CYPRESS_ENV=dev npx cypress run --browser chrome",
+    "test:edge": "cross-env CYPRESS_ENV=dev npx cypress run --browser edge",
+    "test:local": "cross-env CYPRESS_ENV=dev npx cypress open",
+    "report:merge": "npx mochawesome-merge cypress/reports/*.json -o cypress/reports/mochareport.json",
+    "report:generate": "npx marge cypress/reports/mochareport.json -f report -o cypress/reports/html",
+    "test:ci:chrome": "npm run clean:reports && cross-env CYPRESS_ENV=qa npx cypress run --browser chrome --reporter mochawesome --reporter-options reportDir=cypress/reports,overwrite=false,html=false,json=true"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "cross-env": "^10.0.0",
+    "cypress": "^15.2.0",
+    "del-cli": "^6.0.0",
+    "marge": "^1.0.1",
+    "mochawesome": "^7.1.4",
+    "mochawesome-merge": "^5.0.0",
+    "rimraf": "^6.0.1"
+  }
+}
